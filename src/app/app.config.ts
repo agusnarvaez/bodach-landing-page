@@ -12,17 +12,20 @@ import {
   Settings, Share2, Store, Wrench, X,
 } from 'lucide-angular'
 
+// Los íconos de lucide que usa el sitio: también los registran los tests (commonAngularTestProviders).
+export const iconsProvider = importProvidersFrom(
+  LucideAngularModule.pick({
+    ArrowRight, Box, Check, ChevronLeft, Copy, DollarSign,
+    ExternalLink, FilePlus, FilterX, FlaskConical, Link,
+    ListFilter, Mail, MessageCircle, Package, Ruler,
+    Settings, Share2, Store, Wrench, X,
+    })
+)
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, withPreloading(PreloadAllModules), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
     provideHttpClient(withInterceptors([httpStateInterceptor])),
-    importProvidersFrom(
-      LucideAngularModule.pick({
-        ArrowRight, Box, Check, ChevronLeft, Copy, DollarSign,
-        ExternalLink, FilePlus, FilterX, FlaskConical, Link,
-        ListFilter, Mail, MessageCircle, Package, Ruler,
-        Settings, Share2, Store, Wrench, X,
-      })
-    ),
+    iconsProvider,
   ],
 }

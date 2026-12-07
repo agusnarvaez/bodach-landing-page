@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { iconsProvider } from '../../../app.config'
 
 import { ProductsBannerComponent } from './products-banner.component'
 
@@ -8,7 +9,8 @@ describe('ProductsBannerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductsBannerComponent]
+      imports: [ProductsBannerComponent],
+      providers: [iconsProvider],
     })
     .compileComponents()
 

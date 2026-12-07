@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { iconsProvider } from '../../../app.config'
 
 import { HomeDevelopmentComponent } from './home-development.component'
 
@@ -8,7 +9,8 @@ describe('HomeDevelopmentComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomeDevelopmentComponent]
+      imports: [HomeDevelopmentComponent],
+      providers: [iconsProvider],
     })
     .compileComponents()
 

@@ -170,12 +170,11 @@ describe('ProductDetailComponent', () => {
     expect(section).toBeNull()
   })
 
-  it('copyUrl() should set copying() to true', () => {
-    spyOn(navigator.clipboard, 'writeText').and.returnValue(Promise.resolve())
+  it('al cargar el producto prepara el link para compartir, con el modal cerrado', () => {
     resolveWith(mockDetail)
 
-    component.copyUrl()
-    expect(component.copying()).toBeTrue()
+    expect(component.shareUrl()).toBe(window.location.href)
+    expect(component.shareOpen()).toBeFalse()
   })
 
   it('photoUrl() should return stock fallback when product is not yet loaded', () => {

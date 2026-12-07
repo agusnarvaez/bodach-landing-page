@@ -4,7 +4,6 @@ import { DOCUMENT } from '@angular/common'
 
 import { SeoService } from './seo.service'
 import { ProductDetail } from '../../models/product'
-import { environment } from '../../../environments/environment'
 
 const mockProduct: ProductDetail = {
   id: 'prod-1',

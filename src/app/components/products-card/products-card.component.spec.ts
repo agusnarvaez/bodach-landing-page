@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { iconsProvider } from '../../app.config'
 import { By } from '@angular/platform-browser'
 import { provideRouter } from '@angular/router'
 
@@ -21,7 +22,7 @@ describe('ProductsCardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ProductsCardComponent],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), iconsProvider],
     }).compileComponents()
 
     fixture = TestBed.createComponent(ProductsCardComponent)
