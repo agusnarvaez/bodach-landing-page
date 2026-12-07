@@ -12,7 +12,7 @@
     "lint": "eslint \"**/*.{ts,tsx}\" ",
     "lint:fix": "eslint --fix \"**/*.{ts,tsx}\" ",
     "build:prod": "ng build --configuration production",
-    "test:prod": "CHROMIUM_FLAGS=\"--no-sandbox --disable-gpu\" ng test --browsers=ChromeHeadless --watch=false --code-coverage",
+    "test:prod": "ng test --browsers=ChromeHeadlessNoSandbox --watch=false --code-coverage",
     "test:ci": "npm run test:prod"
   },
   "private": true,
