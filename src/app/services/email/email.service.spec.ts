@@ -4,19 +4,15 @@ import { HttpTestingController } from '@angular/common/http/testing'
 import { EmailService } from './email.service'
 import { commonAngularTestProviders } from '../../testing/common-test-providers'
 import { environment } from '../../../environments/environment'
-import { Mail } from '../../models/mail'
+import { ContactForm } from './email.service'
 
 describe('EmailService', () => {
   let service: EmailService
   let httpMock: HttpTestingController
 
-  const mockMail = new Mail(
-    'ventas@bodach.com.ar',
-    'test@example.com',
-    'Consulta',
-    'Hola, me interesa un producto.',
-    '<p>Hola, me interesa un producto.</p>',
-  )
+  const mockMail: ContactForm = {
+    name: 'Ana', email: 'test@example.com', phone: '', subject: 'Consulta', message: 'Hola, me interesa un producto.',
+  }
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -37,16 +33,16 @@ describe('EmailService', () => {
   it('sendEmail() should make a POST request to the mail API', () => {
     service.sendEmail(mockMail).subscribe()
 
-    const req = httpMock.expectOne(`${environment.MAIL_API}/mail/send`)
+    const req = httpMock.expectOne(`${environment.MAIL_API}/mail/form`)
     expect(req.request.method).toBe('POST')
     req.flush({ success: true })
   })
 
-  it('sendEmail() should send the mail payload in the request body', () => {
+  it('sendEmail() should send only the form data, tagged with the site', () => {
     service.sendEmail(mockMail).subscribe()
 
-    const req = httpMock.expectOne(`${environment.MAIL_API}/mail/send`)
-    expect(req.request.body).toEqual(mockMail)
+    const req = httpMock.expectOne(`${environment.MAIL_API}/mail/form`)
+    expect(req.request.body).toEqual({ site: 'bodach', ...mockMail })
     req.flush({ success: true })
   })
 
@@ -56,7 +52,7 @@ describe('EmailService', () => {
 
     service.sendEmail(mockMail).subscribe((r) => (result = r))
 
-    const req = httpMock.expectOne(`${environment.MAIL_API}/mail/send`)
+    const req = httpMock.expectOne(`${environment.MAIL_API}/mail/form`)
     req.flush(serverResponse)
 
     expect(result).toEqual(serverResponse)
@@ -67,7 +63,7 @@ describe('EmailService', () => {
 
     service.sendEmail(mockMail).subscribe({ error: (e) => (error = e) })
 
-    const req = httpMock.expectOne(`${environment.MAIL_API}/mail/send`)
+    const req = httpMock.expectOne(`${environment.MAIL_API}/mail/form`)
     req.flush('Server Error', { status: 500, statusText: 'Internal Server Error' })
 
     expect(error).toBeDefined()

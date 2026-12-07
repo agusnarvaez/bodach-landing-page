@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common'
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms'
 import { ButtonComponent } from '../../components/button/button.component'
 import { EmailService } from '../../services/email/email.service'
-import { Mail } from '../../models/mail'
 
 @Component({
   selector: 'app-contact',
@@ -44,21 +43,12 @@ export class ContactComponent {
     }
 
     const { fullName, email, phone, subject, message } = this.form.getRawValue()
-    const mail = new Mail(
-      'ventas@bodach.com.ar',
-      email,
-      subject,
-      message,
-      `<p><strong>De:</strong> ${fullName} (${email}${phone ? ', ' + phone : ''})</p>
-       <p><strong>Asunto:</strong> ${subject}</p>
-       <p><strong>Mensaje:</strong><br>${message}</p>`,
-    )
 
     this.sending.set(true)
     this.sendError.set(false)
 
     this.emailService
-      .sendEmail(mail)
+      .sendEmail({ name: fullName, email, phone, subject, message })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {

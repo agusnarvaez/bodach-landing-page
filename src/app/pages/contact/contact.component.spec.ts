@@ -60,6 +60,10 @@ describe('ContactComponent', () => {
     fillValidForm(component)
     component.onSubmit()
     expect(emailSpy.sendEmail).toHaveBeenCalledTimes(1)
+    expect(emailSpy.sendEmail).toHaveBeenCalledWith({
+      name: 'Juan Perez', email: 'juan@example.com', phone: '11 1234 5678',
+      subject: 'Consulta General', message: 'Este es mi mensaje de consulta.',
+    })
   })
 
   it('successful send should set sent() to true', fakeAsync(() => {

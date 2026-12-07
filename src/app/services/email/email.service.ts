@@ -1,33 +1,24 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { Injectable } from '@angular/core'
-import { Observable, catchError, map, throwError } from 'rxjs'
-import { environment } from '../../../environments/environment'
+import { Injectable, inject } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
-import { Mail } from '../../models/mail'
+import { Observable } from 'rxjs'
+import { environment } from '../../../environments/environment'
+
+// Sólo datos: remitente, destinatario y armado del mail los decide mailing-api (sitio `bodach` en /mail/form).
+export interface ContactForm {
+  name: string
+  email: string
+  phone: string
+  subject: string
+  message: string
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class EmailService {
+  private http = inject(HttpClient)
 
-  constructor(
-    private http: HttpClient
-  ) { }
-
-  sendEmail(mail:Mail):Observable<any> {
-    console.log('Email sending')
-    return this.http.post<any>(
-      `${environment.MAIL_API}/mail/send`,
-      mail
-      )
-      .pipe(
-        catchError(error => {
-          return throwError(() => new Error(error.message))
-        }),
-        map((response) => {
-          return response
-        }
-      ))
+  sendEmail(form: ContactForm): Observable<unknown> {
+    return this.http.post(`${environment.MAIL_API}/mail/form`, { site: 'bodach', ...form })
   }
-
 }
